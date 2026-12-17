@@ -1,0 +1,584 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		01D2DD2D6739DEB84D9CB5B8 /* ApplicationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E3F5069EECF6D8DB2790C22 /* ApplicationManager.swift */; };
+		05592542121DB4E0DB9A3E06 /* DockItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028A5B645FBFE01BC2972446 /* DockItem.swift */; };
+		0792F3385FDD911A28FC7B78 /* GeneralSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0554DB8A96D446076E0B02C /* GeneralSettingsView.swift */; };
+		0CF6D63048CA88790B4BF224 /* BehaviourSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEE878ADCA70CA6DA94618F8 /* BehaviourSettingsView.swift */; };
+		184E418E3223DE8607F07269 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5115B9BF03F6525CF9C0C1B5 /* Logger.swift */; };
+		197E622E4F859C7CBB714C73 /* DisplayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A89662464CF570700D0E3D7 /* DisplayManager.swift */; };
+		1BC4F670DE6656CE78D682FE /* DockVisibilityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3983479A4D5EDCF3DEEE5135 /* DockVisibilityManager.swift */; };
+		2B46B25052726E2660A25FCA /* ApplicationsSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFC91DFD2701182B2B9BCA86 /* ApplicationsSettingsView.swift */; };
+		2C994E0E22D8C9E3466181ED /* DockPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AFD08707BBF97D88F4BA30C /* DockPosition.swift */; };
+		3036D6DDD1E29176A2939E70 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A20F3D8A19EFE693D16E8F /* SettingsView.swift */; };
+		34D19092EED38769C17F7C9E /* DockWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63D83970F228A9AE28615792 /* DockWindowController.swift */; };
+		37E6DF9561A4C5579A984877 /* DisplayInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = D598C4D156D2F885EBF8E5F3 /* DisplayInfo.swift */; };
+		39A0908D2C12EAEF4E15A089 /* DisplaySettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 781DF8DBA5A46C630D3F7D7F /* DisplaySettingsView.swift */; };
+		4B147D133529CAFD29332230 /* ApplicationPickerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C02A7BBDF1BF465ED1D0C85 /* ApplicationPickerView.swift */; };
+		5801C013C3025E50F3163032 /* DockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0B7DB7ED7103F618A1C3A2 /* DockView.swift */; };
+		5F7BDB4166729D0DE6BB39C6 /* PreferencesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DC3036BF432009554FAE891 /* PreferencesManager.swift */; };
+		7D1B8014D1C349E4F39C78A7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 500663B382033E1A773C2CE9 /* Assets.xcassets */; };
+		813F3D0793662AC1096D46A6 /* DockIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24EE74D6BB17F9EB9179983E /* DockIconView.swift */; };
+		82017644513515960FEAF40D /* AboutSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F107053BE057141CFCF01DF /* AboutSettingsView.swift */; };
+		9EA5A4F9EB08F41687A5E2CB /* RunningAppsObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1879359C7C845502D7E6FD5 /* RunningAppsObserver.swift */; };
+		9EC169894ACF992222CA4BB3 /* DockSeparatorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A21478B525121867F7EC3320 /* DockSeparatorView.swift */; };
+		C4E488FEF7A7D8174E0F49F8 /* DualDockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F283C1ADFEBFCF1A76ADBE99 /* DualDockApp.swift */; };
+		C7EFA7ACFE7667A14679231F /* NativeDockReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC372B358F68364F054CE335 /* NativeDockReader.swift */; };
+		D5F624B93ABAAD23E16CA04C /* DockBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A40CAAF89411DCB285399EDC /* DockBackgroundView.swift */; };
+		D987D6174E86B4A28020DCED /* DualDockTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8B7ED6355F5E83553CB00F /* DualDockTests.swift */; };
+		D997135FB7C578DD13BAC3CB /* AppearanceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E19664F1D9AEC484C099930 /* AppearanceSettingsView.swift */; };
+		DFE64B53CF977FAB5BC17980 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = F55776173B2148CFA9D55E82 /* AppDelegate.swift */; };
+		F810B2DC39E459AD82C441A6 /* MagnificationCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C84A7267F59543A6A288FF7 /* MagnificationCalculator.swift */; };
+		F9DC88938B256B3BAB2562B5 /* DockManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1809D11A45E56FC96BB59C7 /* DockManager.swift */; };
+		FA02974FE880D991436B44D5 /* DockMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A60C6B3856051CA3AF6D46A6 /* DockMode.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0793A001E67531F6C1493448 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = E0DD145A966EF104A1F4825B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3EFEB1C7102E23A1B86F102C;
+			remoteInfo = DualDock;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		028A5B645FBFE01BC2972446 /* DockItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockItem.swift; sourceTree = "<group>"; };
+		07A20F3D8A19EFE693D16E8F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		0E3F5069EECF6D8DB2790C22 /* ApplicationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationManager.swift; sourceTree = "<group>"; };
+		24EE74D6BB17F9EB9179983E /* DockIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockIconView.swift; sourceTree = "<group>"; };
+		390967CADD71AF0793B05F66 /* DualDockTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DualDockTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3983479A4D5EDCF3DEEE5135 /* DockVisibilityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockVisibilityManager.swift; sourceTree = "<group>"; };
+		3F107053BE057141CFCF01DF /* AboutSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutSettingsView.swift; sourceTree = "<group>"; };
+		3F8B7ED6355F5E83553CB00F /* DualDockTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DualDockTests.swift; sourceTree = "<group>"; };
+		500663B382033E1A773C2CE9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		5115B9BF03F6525CF9C0C1B5 /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
+		5AFD08707BBF97D88F4BA30C /* DockPosition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockPosition.swift; sourceTree = "<group>"; };
+		5E19664F1D9AEC484C099930 /* AppearanceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettingsView.swift; sourceTree = "<group>"; };
+		63D83970F228A9AE28615792 /* DockWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockWindowController.swift; sourceTree = "<group>"; };
+		6C02A7BBDF1BF465ED1D0C85 /* ApplicationPickerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationPickerView.swift; sourceTree = "<group>"; };
+		6C84A7267F59543A6A288FF7 /* MagnificationCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MagnificationCalculator.swift; sourceTree = "<group>"; };
+		6DC3036BF432009554FAE891 /* PreferencesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesManager.swift; sourceTree = "<group>"; };
+		781DF8DBA5A46C630D3F7D7F /* DisplaySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySettingsView.swift; sourceTree = "<group>"; };
+		7A89662464CF570700D0E3D7 /* DisplayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayManager.swift; sourceTree = "<group>"; };
+		98EC4CBCF5E0F312DC5F1A7E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		A0554DB8A96D446076E0B02C /* GeneralSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralSettingsView.swift; sourceTree = "<group>"; };
+		A1809D11A45E56FC96BB59C7 /* DockManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockManager.swift; sourceTree = "<group>"; };
+		A21478B525121867F7EC3320 /* DockSeparatorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockSeparatorView.swift; sourceTree = "<group>"; };
+		A40CAAF89411DCB285399EDC /* DockBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockBackgroundView.swift; sourceTree = "<group>"; };
+		A60C6B3856051CA3AF6D46A6 /* DockMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockMode.swift; sourceTree = "<group>"; };
+		AC372B358F68364F054CE335 /* NativeDockReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeDockReader.swift; sourceTree = "<group>"; };
+		D598C4D156D2F885EBF8E5F3 /* DisplayInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayInfo.swift; sourceTree = "<group>"; };
+		D8707943962774274E0D48C1 /* DualDock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DualDock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE0B7DB7ED7103F618A1C3A2 /* DockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockView.swift; sourceTree = "<group>"; };
+		F1879359C7C845502D7E6FD5 /* RunningAppsObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningAppsObserver.swift; sourceTree = "<group>"; };
+		F283C1ADFEBFCF1A76ADBE99 /* DualDockApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DualDockApp.swift; sourceTree = "<group>"; };
+		F55776173B2148CFA9D55E82 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		FEE878ADCA70CA6DA94618F8 /* BehaviourSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviourSettingsView.swift; sourceTree = "<group>"; };
+		FFC91DFD2701182B2B9BCA86 /* ApplicationsSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationsSettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		00499BEFF986CB928928E37A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				500663B382033E1A773C2CE9 /* Assets.xcassets */,
+				98EC4CBCF5E0F312DC5F1A7E /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		05E4426B22C69D929669A978 /* DualDock */ = {
+			isa = PBXGroup;
+			children = (
+				88983938CDDC4B88EEBA7A54 /* App */,
+				E42D8A42B140C78A9CFC8676 /* Core */,
+				F0BE1F69DADEB15A1FFCAD90 /* Models */,
+				00499BEFF986CB928928E37A /* Resources */,
+				6D62E57DC8D616F3D5A852AC /* Settings */,
+				A600637ADD77C2493BA32AF1 /* Tests */,
+				B24C3CF2DD10059A8BAC6AE3 /* Utilities */,
+				E54B7C257C52949A4A36ADEF /* Views */,
+			);
+			path = DualDock;
+			sourceTree = "<group>";
+		};
+		51E03EE1B12162E05B143FAF = {
+			isa = PBXGroup;
+			children = (
+				05E4426B22C69D929669A978 /* DualDock */,
+				D832FBF442B24C0D6325F7BB /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6D62E57DC8D616F3D5A852AC /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				3F107053BE057141CFCF01DF /* AboutSettingsView.swift */,
+				5E19664F1D9AEC484C099930 /* AppearanceSettingsView.swift */,
+				FFC91DFD2701182B2B9BCA86 /* ApplicationsSettingsView.swift */,
+				FEE878ADCA70CA6DA94618F8 /* BehaviourSettingsView.swift */,
+				781DF8DBA5A46C630D3F7D7F /* DisplaySettingsView.swift */,
+				A0554DB8A96D446076E0B02C /* GeneralSettingsView.swift */,
+				07A20F3D8A19EFE693D16E8F /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		88983938CDDC4B88EEBA7A54 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F55776173B2148CFA9D55E82 /* AppDelegate.swift */,
+				F283C1ADFEBFCF1A76ADBE99 /* DualDockApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		A600637ADD77C2493BA32AF1 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				3F8B7ED6355F5E83553CB00F /* DualDockTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		B24C3CF2DD10059A8BAC6AE3 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				5115B9BF03F6525CF9C0C1B5 /* Logger.swift */,
+				6C84A7267F59543A6A288FF7 /* MagnificationCalculator.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		D832FBF442B24C0D6325F7BB /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D8707943962774274E0D48C1 /* DualDock.app */,
+				390967CADD71AF0793B05F66 /* DualDockTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E42D8A42B140C78A9CFC8676 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				0E3F5069EECF6D8DB2790C22 /* ApplicationManager.swift */,
+				7A89662464CF570700D0E3D7 /* DisplayManager.swift */,
+				A1809D11A45E56FC96BB59C7 /* DockManager.swift */,
+				3983479A4D5EDCF3DEEE5135 /* DockVisibilityManager.swift */,
+				63D83970F228A9AE28615792 /* DockWindowController.swift */,
+				AC372B358F68364F054CE335 /* NativeDockReader.swift */,
+				6DC3036BF432009554FAE891 /* PreferencesManager.swift */,
+				F1879359C7C845502D7E6FD5 /* RunningAppsObserver.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		E54B7C257C52949A4A36ADEF /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6C02A7BBDF1BF465ED1D0C85 /* ApplicationPickerView.swift */,
+				A40CAAF89411DCB285399EDC /* DockBackgroundView.swift */,
+				24EE74D6BB17F9EB9179983E /* DockIconView.swift */,
+				A21478B525121867F7EC3320 /* DockSeparatorView.swift */,
+				EE0B7DB7ED7103F618A1C3A2 /* DockView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		F0BE1F69DADEB15A1FFCAD90 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				D598C4D156D2F885EBF8E5F3 /* DisplayInfo.swift */,
+				028A5B645FBFE01BC2972446 /* DockItem.swift */,
+				A60C6B3856051CA3AF6D46A6 /* DockMode.swift */,
+				5AFD08707BBF97D88F4BA30C /* DockPosition.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		380810594C0A451BA3CF4202 /* DualDockTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A321CF82149EC88D1ADA3F98 /* Build configuration list for PBXNativeTarget "DualDockTests" */;
+			buildPhases = (
+				DA0DB5EF24E529635F23CB19 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				7B50EC82B51B532F2E000D27 /* PBXTargetDependency */,
+			);
+			name = DualDockTests;
+			packageProductDependencies = (
+			);
+			productName = DualDockTests;
+			productReference = 390967CADD71AF0793B05F66 /* DualDockTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		3EFEB1C7102E23A1B86F102C /* DualDock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7B5079FC2E3E1EC2608C4988 /* Build configuration list for PBXNativeTarget "DualDock" */;
+			buildPhases = (
+				BC18A5FE9F4FE59137C4BA76 /* Sources */,
+				75B936EB1C5ECAC8CA292FB5 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DualDock;
+			packageProductDependencies = (
+			);
+			productName = DualDock;
+			productReference = D8707943962774274E0D48C1 /* DualDock.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		E0DD145A966EF104A1F4825B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 6C8124DC150D32D9CA0574AC /* Build configuration list for PBXProject "DualDock" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 51E03EE1B12162E05B143FAF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D832FBF442B24C0D6325F7BB /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3EFEB1C7102E23A1B86F102C /* DualDock */,
+				380810594C0A451BA3CF4202 /* DualDockTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		75B936EB1C5ECAC8CA292FB5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7D1B8014D1C349E4F39C78A7 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BC18A5FE9F4FE59137C4BA76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				82017644513515960FEAF40D /* AboutSettingsView.swift in Sources */,
+				DFE64B53CF977FAB5BC17980 /* AppDelegate.swift in Sources */,
+				D997135FB7C578DD13BAC3CB /* AppearanceSettingsView.swift in Sources */,
+				01D2DD2D6739DEB84D9CB5B8 /* ApplicationManager.swift in Sources */,
+				4B147D133529CAFD29332230 /* ApplicationPickerView.swift in Sources */,
+				2B46B25052726E2660A25FCA /* ApplicationsSettingsView.swift in Sources */,
+				0CF6D63048CA88790B4BF224 /* BehaviourSettingsView.swift in Sources */,
+				37E6DF9561A4C5579A984877 /* DisplayInfo.swift in Sources */,
+				197E622E4F859C7CBB714C73 /* DisplayManager.swift in Sources */,
+				39A0908D2C12EAEF4E15A089 /* DisplaySettingsView.swift in Sources */,
+				D5F624B93ABAAD23E16CA04C /* DockBackgroundView.swift in Sources */,
+				813F3D0793662AC1096D46A6 /* DockIconView.swift in Sources */,
+				05592542121DB4E0DB9A3E06 /* DockItem.swift in Sources */,
+				F9DC88938B256B3BAB2562B5 /* DockManager.swift in Sources */,
+				FA02974FE880D991436B44D5 /* DockMode.swift in Sources */,
+				2C994E0E22D8C9E3466181ED /* DockPosition.swift in Sources */,
+				9EC169894ACF992222CA4BB3 /* DockSeparatorView.swift in Sources */,
+				5801C013C3025E50F3163032 /* DockView.swift in Sources */,
+				1BC4F670DE6656CE78D682FE /* DockVisibilityManager.swift in Sources */,
+				34D19092EED38769C17F7C9E /* DockWindowController.swift in Sources */,
+				C4E488FEF7A7D8174E0F49F8 /* DualDockApp.swift in Sources */,
+				0792F3385FDD911A28FC7B78 /* GeneralSettingsView.swift in Sources */,
+				184E418E3223DE8607F07269 /* Logger.swift in Sources */,
+				F810B2DC39E459AD82C441A6 /* MagnificationCalculator.swift in Sources */,
+				C7EFA7ACFE7667A14679231F /* NativeDockReader.swift in Sources */,
+				5F7BDB4166729D0DE6BB39C6 /* PreferencesManager.swift in Sources */,
+				9EA5A4F9EB08F41687A5E2CB /* RunningAppsObserver.swift in Sources */,
+				3036D6DDD1E29176A2939E70 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DA0DB5EF24E529635F23CB19 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D987D6174E86B4A28020DCED /* DualDockTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		7B50EC82B51B532F2E000D27 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3EFEB1C7102E23A1B86F102C /* DualDock */;
+			targetProxy = 0793A001E67531F6C1493448 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		6F0CEF4AD8D683C927956A18 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = DualDock/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dualdock.app;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		8472B5AEF5A852C4C0320596 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dualdock.tests;
+				PRODUCT_MODULE_NAME = DualDockTests;
+				PRODUCT_NAME = DualDockTests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DualDock.app/Contents/MacOS/DualDock";
+			};
+			name = Debug;
+		};
+		AEDF1883B4429E109D0F130E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dualdock.tests;
+				PRODUCT_MODULE_NAME = DualDockTests;
+				PRODUCT_NAME = DualDockTests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DualDock.app/Contents/MacOS/DualDock";
+			};
+			name = Release;
+		};
+		BA225356B20301B1243F7434 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_NAME = DualDock;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		DBEDBFE0DE84CFD790C37381 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = DualDock/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.dualdock.app;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		F0F1B0B39A88F109A923AD12 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = NO;
+				PRODUCT_NAME = DualDock;
+				SDKROOT = macosx;
+				STRIP_INSTALLED_PRODUCT = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-Osize";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6C8124DC150D32D9CA0574AC /* Build configuration list for PBXProject "DualDock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BA225356B20301B1243F7434 /* Debug */,
+				F0F1B0B39A88F109A923AD12 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		7B5079FC2E3E1EC2608C4988 /* Build configuration list for PBXNativeTarget "DualDock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F0CEF4AD8D683C927956A18 /* Debug */,
+				DBEDBFE0DE84CFD790C37381 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A321CF82149EC88D1ADA3F98 /* Build configuration list for PBXNativeTarget "DualDockTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8472B5AEF5A852C4C0320596 /* Debug */,
+				AEDF1883B4429E109D0F130E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = E0DD145A966EF104A1F4825B /* Project object */;
+}
