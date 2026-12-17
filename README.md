@@ -2,13 +2,29 @@
 
 DualDock is a lightweight native macOS menu bar app that adds an independent secondary Dock to an external display while leaving the built-in macOS Dock untouched on your primary screen.
 
+## Download and Install
+
+You can install DualDock directly without cloning or building the project:
+
+1. Download `DualDock-1.0.0.dmg` (or `DualDock-1.0.0.zip`) from the [Releases](https://github.com/sherhanabid123-debug/Dualdock/releases/latest) page.
+2. Open the disk image and drag **DualDock.app** into **Applications**.
+3. Open **DualDock** from Applications or Spotlight (`Cmd + Space`).
+
+Because this release is ad-hoc signed rather than notarized with an Apple Developer ID certificate, macOS Gatekeeper may block it on first launch. If prompted, open **System Settings > Privacy & Security** and click **Open Anyway**, or run:
+
+```bash
+xattr -cr /Applications/DualDock.app
+```
+
+DualDock runs as a menu bar utility (`LSUIElement = YES`), so look for the dual-display icon in the top-right menu bar after launching.
+
 ## Requirements
 
 - macOS 15.0 or later (uses `NSGlassEffectView` on macOS 26+ with `NSVisualEffectView` fallback)
 - Apple Silicon (`arm64`)
-- Xcode 16+ (tested with Xcode 27.0 / macOS 27.2.1)
+- Xcode 26+ / macOS 26+ SDK if building from source
 
-## Building and Installing
+## Building from Source
 
 Clone the repository and build with Xcode or `xcodebuild`:
 
