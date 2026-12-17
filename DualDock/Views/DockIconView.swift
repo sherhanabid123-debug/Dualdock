@@ -1,6 +1,14 @@
 import AppKit
 import SwiftUI
 
+struct HoveredIconBoundsKey: PreferenceKey {
+    static let defaultValue: Anchor<CGRect>? = nil
+
+    static func reduce(value: inout Anchor<CGRect>?, nextValue: () -> Anchor<CGRect>?) {
+        value = value ?? nextValue()
+    }
+}
+
 struct DockIconView: View {
     let item: DockItem
     let iconImage: NSImage
@@ -10,9 +18,7 @@ struct DockIconView: View {
     let isRunning: Bool
     let showRunningIndicator: Bool
     let isHovered: Bool
-    let showHoverLabel: Bool
     let animationsEnabled: Bool
-    let reduceTransparency: Bool
     let onPrimaryClick: () -> Void
     let onBuildContextMenu: () -> NSMenu
     let onContextMenuWillOpen: () -> Void
@@ -30,46 +36,32 @@ struct DockIconView: View {
             ? Color.white.opacity(0.88)
             : Color.black.opacity(0.75)
 
-        ZStack {
-            iconContent(indicatorColor: indicatorColor)
-        }
-        .overlay(alignment: tooltipOverlayAlignment) {
-            if isHovered && showHoverLabel {
-                DockTooltipLabel(
-                    title: item.displayName,
-                    position: position,
-                    reduceTransparency: reduceTransparency
+        iconContent(indicatorColor: indicatorColor)
+            .zIndex(isHovered ? 50 : 0)
+            .overlay {
+                RightClickMenuBridge(
+                    onBuildContextMenu: onBuildContextMenu,
+                    onMenuWillOpen: onContextMenuWillOpen,
+                    onMenuDidClose: onContextMenuDidClose
                 )
-                .fixedSize()
-                .allowsHitTesting(false)
-                .modifier(TooltipPositionAlignment(position: position, extraLift: max(0, renderedSize - baseSize)))
-                .transition(.opacity.combined(with: .scale(scale: 0.94)))
             }
-        }
-        .overlay {
-            RightClickMenuBridge(
-                onBuildContextMenu: onBuildContextMenu,
-                onMenuWillOpen: onContextMenuWillOpen,
-                onMenuDidClose: onContextMenuDidClose
-            )
-        }
-        .contentShape(Rectangle())
-        .onTapGesture {
-            if animationsEnabled {
-                withAnimation(.easeOut(duration: 0.08)) {
-                    isPressed = true
-                }
-                Task { @MainActor in
-                    try? await Task.sleep(for: .milliseconds(90))
-                    withAnimation(.spring(response: 0.24, dampingFraction: 0.72)) {
-                        isPressed = false
+            .contentShape(Rectangle())
+            .onTapGesture {
+                if animationsEnabled {
+                    withAnimation(.easeOut(duration: 0.08)) {
+                        isPressed = true
+                    }
+                    Task { @MainActor in
+                        try? await Task.sleep(for: .milliseconds(90))
+                        withAnimation(.spring(response: 0.24, dampingFraction: 0.72)) {
+                            isPressed = false
+                        }
                     }
                 }
+                onPrimaryClick()
             }
-            onPrimaryClick()
-        }
-        .accessibilityLabel(Text(item.displayName))
-        .accessibilityAddTraits(.isButton)
+            .accessibilityLabel(Text(item.displayName))
+            .accessibilityAddTraits(.isButton)
     }
 
     @ViewBuilder
@@ -83,6 +75,9 @@ struct DockIconView: View {
             .scaleEffect(isPressed ? 0.90 : 1.0)
             .opacity(item.isAvailable ? 1.0 : 0.45)
             .shadow(color: .black.opacity(0.18), radius: 3, x: 0, y: 1.5)
+            .anchorPreference(key: HoveredIconBoundsKey.self, value: .bounds) { anchor in
+                isHovered ? anchor : nil
+            }
 
         let dot = Circle()
             .fill(indicatorColor)
@@ -110,69 +105,201 @@ struct DockIconView: View {
             .frame(width: baseSize + 7, height: renderedSize, alignment: .trailing)
         }
     }
-
-    private var tooltipOverlayAlignment: Alignment {
-        switch position {
-        case .bottom: return .top
-        case .left: return .trailing
-        case .right: return .leading
-        }
-    }
 }
 
-private struct TooltipPositionAlignment: ViewModifier {
-    let position: DockPosition
-    let extraLift: CGFloat
-
-    func body(content: Content) -> some View {
-        switch position {
-        case .bottom:
-            content.alignmentGuide(.top) { d in
-                d[.bottom] + 10 + extraLift
-            }
-        case .left:
-            content.alignmentGuide(.trailing) { d in
-                d[.leading] - 12 - extraLift
-            }
-        case .right:
-            content.alignmentGuide(.leading) { d in
-                d[.trailing] + 12 + extraLift
-            }
-        }
-    }
-}
-
-private struct DockTooltipLabel: View {
+/// Native macOS Dock hover label with an integrated speech-bubble pointer aimed at the hovered icon.
+struct DockTooltipLabel: View {
     let title: String
     let position: DockPosition
     let reduceTransparency: Bool
 
     @Environment(\.colorScheme) private var colorScheme
 
+    private let pointerSize: CGFloat = 6
+
     var body: some View {
+        let shape = DockTooltipBubbleShape(position: position, pointerSize: pointerSize, cornerRadius: 11)
+
         Text(title)
-            .font(.system(size: 12.5, weight: .medium))
+            .font(.system(size: 13, weight: .medium))
             .foregroundStyle(.primary)
             .lineLimit(1)
-            .padding(.horizontal, 10)
+            .padding(.horizontal, 12)
             .padding(.vertical, 5)
+            .padding(pointerPaddingEdge, pointerSize)
             .background {
                 if reduceTransparency {
-                    Capsule(style: .continuous)
-                        .fill(colorScheme == .dark ? Color(white: 0.16) : Color(white: 0.94))
+                    shape.fill(colorScheme == .dark ? Color(white: 0.16) : Color(white: 0.94))
                 } else {
-                    Capsule(style: .continuous)
-                        .fill(.regularMaterial)
+                    shape.fill(.regularMaterial)
                 }
             }
             .overlay {
-                Capsule(style: .continuous)
-                    .strokeBorder(
-                        colorScheme == .dark ? Color.white.opacity(0.18) : Color.black.opacity(0.10),
-                        lineWidth: 0.75
-                    )
+                shape.stroke(
+                    colorScheme == .dark ? Color.white.opacity(0.20) : Color.black.opacity(0.12),
+                    lineWidth: 0.75
+                )
             }
-            .shadow(color: .black.opacity(0.20), radius: 6, x: 0, y: 3)
+            .shadow(color: .black.opacity(0.26), radius: 8, x: 0, y: 3)
+    }
+
+    private var pointerPaddingEdge: Edge.Set {
+        switch position {
+        case .bottom: return .bottom
+        case .left: return .leading
+        case .right: return .trailing
+        }
+    }
+}
+
+private struct DockTooltipBubbleShape: Shape {
+    let position: DockPosition
+    let pointerSize: CGFloat
+    let cornerRadius: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        let bubbleRect: CGRect
+        switch position {
+        case .bottom:
+            bubbleRect = CGRect(x: rect.minX, y: rect.minY, width: rect.width, height: max(1, rect.height - pointerSize))
+        case .left:
+            bubbleRect = CGRect(x: rect.minX + pointerSize, y: rect.minY, width: max(1, rect.width - pointerSize), height: rect.height)
+        case .right:
+            bubbleRect = CGRect(x: rect.minX, y: rect.minY, width: max(1, rect.width - pointerSize), height: rect.height)
+        }
+
+        let r = min(cornerRadius, min(bubbleRect.width, bubbleRect.height) / 2)
+        var path = Path()
+
+        switch position {
+        case .bottom:
+            let tipX = bubbleRect.midX
+            let halfBase = pointerSize * 1.15
+
+            path.move(to: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.minY))
+            path.addLine(to: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.minY))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.minY + r),
+                radius: r,
+                startAngle: .degrees(-90),
+                endAngle: .degrees(0),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: bubbleRect.maxX, y: bubbleRect.maxY - r))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.maxY - r),
+                radius: r,
+                startAngle: .degrees(0),
+                endAngle: .degrees(90),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: tipX + halfBase, y: bubbleRect.maxY))
+            path.addLine(to: CGPoint(x: tipX, y: bubbleRect.maxY + pointerSize))
+            path.addLine(to: CGPoint(x: tipX - halfBase, y: bubbleRect.maxY))
+            path.addLine(to: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.maxY))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.maxY - r),
+                radius: r,
+                startAngle: .degrees(90),
+                endAngle: .degrees(180),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: bubbleRect.minX, y: bubbleRect.minY + r))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.minY + r),
+                radius: r,
+                startAngle: .degrees(180),
+                endAngle: .degrees(270),
+                clockwise: false
+            )
+            path.closeSubpath()
+
+        case .left:
+            let tipY = bubbleRect.midY
+            let halfBase = pointerSize * 1.15
+
+            path.move(to: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.minY))
+            path.addLine(to: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.minY))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.minY + r),
+                radius: r,
+                startAngle: .degrees(-90),
+                endAngle: .degrees(0),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: bubbleRect.maxX, y: bubbleRect.maxY - r))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.maxY - r),
+                radius: r,
+                startAngle: .degrees(0),
+                endAngle: .degrees(90),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.maxY))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.maxY - r),
+                radius: r,
+                startAngle: .degrees(90),
+                endAngle: .degrees(180),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: bubbleRect.minX, y: tipY + halfBase))
+            path.addLine(to: CGPoint(x: bubbleRect.minX - pointerSize, y: tipY))
+            path.addLine(to: CGPoint(x: bubbleRect.minX, y: tipY - halfBase))
+            path.addLine(to: CGPoint(x: bubbleRect.minX, y: bubbleRect.minY + r))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.minY + r),
+                radius: r,
+                startAngle: .degrees(180),
+                endAngle: .degrees(270),
+                clockwise: false
+            )
+            path.closeSubpath()
+
+        case .right:
+            let tipY = bubbleRect.midY
+            let halfBase = pointerSize * 1.15
+
+            path.move(to: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.minY))
+            path.addLine(to: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.minY))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.minY + r),
+                radius: r,
+                startAngle: .degrees(-90),
+                endAngle: .degrees(0),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: bubbleRect.maxX, y: tipY - halfBase))
+            path.addLine(to: CGPoint(x: bubbleRect.maxX + pointerSize, y: tipY))
+            path.addLine(to: CGPoint(x: bubbleRect.maxX, y: tipY + halfBase))
+            path.addLine(to: CGPoint(x: bubbleRect.maxX, y: bubbleRect.maxY - r))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.maxX - r, y: bubbleRect.maxY - r),
+                radius: r,
+                startAngle: .degrees(0),
+                endAngle: .degrees(90),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.maxY))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.maxY - r),
+                radius: r,
+                startAngle: .degrees(90),
+                endAngle: .degrees(180),
+                clockwise: false
+            )
+            path.addLine(to: CGPoint(x: bubbleRect.minX, y: bubbleRect.minY + r))
+            path.addArc(
+                center: CGPoint(x: bubbleRect.minX + r, y: bubbleRect.minY + r),
+                radius: r,
+                startAngle: .degrees(180),
+                endAngle: .degrees(270),
+                clockwise: false
+            )
+            path.closeSubpath()
+        }
+
+        return path
     }
 }
 

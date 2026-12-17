@@ -7,8 +7,17 @@ enum DockLayoutMetrics {
     static let pillPaddingCross: CGFloat = 7
     static let separatorThickness: CGFloat = 9
     static let indicatorAllowance: CGFloat = 7
-    static let headroomPadding: CGFloat = 108
-    static let sidePadding: CGFloat = 96
+    static let headroomPadding: CGFloat = 112
+    static let sidePadding: CGFloat = 110
+
+    static func headroomPadding(
+        for iconSize: CGFloat,
+        magnificationEnabled: Bool,
+        intensity: Double
+    ) -> CGFloat {
+        let extraLift = magnificationEnabled ? ceil(iconSize * CGFloat(intensity)) : 0
+        return max(headroomPadding, extraLift + 64)
+    }
 
     /// Automatically scales down `requestedIconSize` if too many apps would exceed the screen span,
     /// matching native macOS Dock overflow behavior.
@@ -249,7 +258,63 @@ struct DockView: View {
                 pill
                     .padding(pillOuterPaddingEdge, CGFloat(preferences.screenEdgeMargin))
             }
+            .overlayPreferenceValue(HoveredIconBoundsKey.self) { anchor in
+                GeometryReader { geo in
+                    if let anchor,
+                       let hoveredIndex,
+                       hoveredIndex < allItems.count,
+                       preferences.showHoverLabels {
+                        let hoveredItem = allItems[hoveredIndex]
+                        let iconRect = geo[anchor]
+                        tooltipOverlay(for: hoveredItem, iconRect: iconRect, containerSize: geo.size)
+                    }
+                }
+                .allowsHitTesting(false)
+            }
             .coordinateSpace(name: "dockWindow")
+    }
+
+    @ViewBuilder
+    private func tooltipOverlay(for item: DockItem, iconRect: CGRect, containerSize: CGSize) -> some View {
+        let label = DockTooltipLabel(
+            title: item.displayName,
+            position: position,
+            reduceTransparency: preferences.effectiveReduceTransparency
+        )
+        .fixedSize()
+
+        switch position {
+        case .bottom:
+            let bottomY = max(44, iconRect.minY - 6)
+            let clampedX = min(max(92, iconRect.midX), max(92, containerSize.width - 92))
+            VStack(spacing: 0) {
+                Spacer(minLength: 0)
+                label
+            }
+            .frame(width: 1, height: bottomY)
+            .position(x: clampedX, y: bottomY / 2)
+
+        case .left:
+            let startX = iconRect.maxX + 6
+            let availableWidth = max(60, containerSize.width - startX)
+            let clampedY = min(max(24, iconRect.midY), max(24, containerSize.height - 24))
+            HStack(spacing: 0) {
+                label
+                Spacer(minLength: 0)
+            }
+            .frame(width: availableWidth, height: 1)
+            .position(x: startX + availableWidth / 2, y: clampedY)
+
+        case .right:
+            let availableWidth = max(60, iconRect.minX - 6)
+            let clampedY = min(max(24, iconRect.midY), max(24, containerSize.height - 24))
+            HStack(spacing: 0) {
+                Spacer(minLength: 0)
+                label
+            }
+            .frame(width: availableWidth, height: 1)
+            .position(x: availableWidth / 2, y: clampedY)
+        }
     }
 
     @ViewBuilder
@@ -299,9 +364,7 @@ struct DockView: View {
             isRunning: running,
             showRunningIndicator: preferences.showRunningIndicators,
             isHovered: isHovered,
-            showHoverLabel: preferences.showHoverLabels,
             animationsEnabled: preferences.effectiveAnimationsEnabled,
-            reduceTransparency: preferences.effectiveReduceTransparency,
             onPrimaryClick: {
                 dockManager.handlePrimaryClick(on: item)
             },

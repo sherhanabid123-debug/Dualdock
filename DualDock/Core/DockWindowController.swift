@@ -310,6 +310,12 @@ final class DockWindowController {
             position: preferences.dockPosition
         )
 
+        let headroom = DockLayoutMetrics.headroomPadding(
+            for: effectiveSize,
+            magnificationEnabled: preferences.effectiveMagnificationEnabled,
+            intensity: preferences.magnificationIntensity
+        )
+
         return DisplayManager.calculateDockGeometry(
             screenFrame: screen.frame,
             visibleFrame: screen.visibleFrame,
@@ -317,7 +323,7 @@ final class DockWindowController {
             position: preferences.dockPosition,
             alignment: preferences.dockAlignment,
             edgeMargin: CGFloat(preferences.screenEdgeMargin),
-            headroomPadding: DockLayoutMetrics.headroomPadding,
+            headroomPadding: headroom,
             sidePadding: DockLayoutMetrics.sidePadding
         )
     }

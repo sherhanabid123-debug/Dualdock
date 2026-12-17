@@ -6,7 +6,7 @@ DualDock is a lightweight native macOS menu bar app that adds an independent sec
 
 You can install DualDock directly without cloning or building the project:
 
-1. Download `DualDock-1.0.0.dmg` (or `DualDock-1.0.0.zip`) from the [Releases](https://github.com/sherhanabid123-debug/Dualdock/releases/latest) page.
+1. Download `DualDock-1.0.1.dmg` (or `DualDock-1.0.1.zip`) from the [Releases](https://github.com/sherhanabid123-debug/Dualdock/releases/latest) page.
 2. Open the disk image and drag **DualDock.app** into **Applications**.
 3. Open **DualDock** from Applications or Spotlight (`Cmd + Space`).
 
